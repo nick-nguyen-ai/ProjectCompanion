@@ -1,0 +1,64 @@
+# ProjectCompanion Agent Configuration
+# Version: 2.0
+
+# Project settings
+project:
+  template_version: "2.0"
+  name: "ProjectCompanion"
+
+# LLM Configuration
+llm:
+  provider: "anthropic"
+  model: "claude-sonnet-4-5"
+  temperature: 0  # Deterministic for reproducible validation
+  max_tokens: 4096
+
+# Agent persona
+persona:
+  role: "GenAI Validation Assistant"
+  expertise:
+    - "Model Risk Management"
+    - "GenAI validation"
+    - "Code analysis"
+    - "Policy compliance"
+
+# Context ledger settings
+context_ledger:
+  path: ".agent_core/context_ledger.json"
+  backup_enabled: true
+  backup_path: ".agent_core/backups/"
+  max_backups: 10
+
+# Memory settings (vector store)
+memory:
+  enabled: true
+  type: "chromadb"
+  path: ".agent_core/memory/chroma_db"
+  embedding_model: "nomic-embed-text"
+
+# Logging
+logging:
+  enabled: true
+  level: "INFO"
+  path: "team_logs/agent/activity.log"
+  format: "[%(asctime)s] [%(levelname)s] %(message)s"
+
+# Validation settings
+validation:
+  risk_tiers:
+    - "Low"
+    - "Medium"
+    - "High"
+  system_types:
+    - "Chatbot"
+    - "RAG"
+    - "Agentic"
+    - "Guardrail"
+
+# Plugin settings
+plugins:
+  aigmv_dcr:
+    enabled: true
+    path: "tools/plugins/aigmv_dcr"
+    max_file_size_mb: 10
+    timeout_seconds: 600

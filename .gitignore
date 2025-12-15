@@ -1,0 +1,75 @@
+# ProjectCompanion .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Agent core - local only
+/.agent_core/memory/*
+/.agent_core/*.tmp
+/.agent_core/context_ledger.json.tmp
+
+# Data ingest - temporary cache (local only)
+/data_ingest/*
+!/data_ingest/.keep
+
+# Tools - active workspace and references (git-ignored)
+/tools/active/*
+!/tools/active/.keep
+/tools/references/*
+!/tools/references/.keep
+
+# Team logs - some may be local
+/team_logs/*/YYYY-MM-DD_*.md
+/team_logs/*/*.tmp
+
+# Notebook - generated files
+/notebook/.next/
+/notebook/out/
+/notebook/node_modules/
+/notebook/frontend/.next/
+/notebook/frontend/out/
+/notebook/frontend/node_modules/
+/notebook/.env.local
+/notebook/.env.development.local
+/notebook/.env.test.local
+/notebook/.env.production.local
+/notebook/npm-debug.log*
+/notebook/yarn-debug.log*
+/notebook/yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+*.cover
+
+# Temporary files
+*.tmp
+*.log
+*.bak

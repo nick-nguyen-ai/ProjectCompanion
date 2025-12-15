@@ -1,0 +1,179 @@
+# AIGMV Deep Code Reviewer Configuration
+
+# Analysis settings
+analysis:
+  # Maximum file size to analyze (in MB)
+  max_file_size_mb: 10
+
+  # Timeout for analysis (in seconds)
+  timeout_seconds: 300
+
+  # Skip test files
+  skip_test_files: false
+
+  # Skip migration files
+  skip_migrations: true
+
+  # File patterns to exclude
+  exclude_patterns:
+    - "**/node_modules/**"
+    - "**/.venv/**"
+    - "**/venv/**"
+    - "**/__pycache__/**"
+    - "**/.git/**"
+    - "**/build/**"
+    - "**/dist/**"
+
+# Framework detection settings
+framework_detection:
+  # Minimum confidence threshold (0.0 to 1.0)
+  min_confidence: 0.3
+
+  # Check requirements files
+  check_requirements: true
+
+  # Check pyproject.toml
+  check_pyproject: true
+
+  # Custom framework patterns (add organization-specific frameworks)
+  custom_patterns: []
+
+# Workflow extraction settings
+workflow_extraction:
+  # Generate Mermaid diagrams
+  generate_mermaid: true
+
+  # Maximum workflow depth to analyze
+  max_depth: 10
+
+  # Minimum nodes for a valid workflow
+  min_nodes: 2
+
+# Documentation alignment settings
+documentation:
+  # Check for missing docstrings
+  check_docstrings: true
+
+  # Require parameter documentation
+  require_param_docs: true
+
+  # Require return type documentation
+  require_return_docs: true
+
+  # Documentation paths to check
+  docs_paths:
+    - "docs/"
+    - "documentation/"
+    - "."  # For README files
+
+  # Design document patterns
+  design_doc_patterns:
+    - "**/design_doc.md"
+    - "**/DESIGN.md"
+    - "**/architecture.md"
+
+# Security scanning settings
+security:
+  # Check for hardcoded secrets
+  check_secrets: true
+
+  # Check for unsafe eval/exec
+  check_unsafe_eval: true
+
+  # Check for SQL injection risks
+  check_sql_injection: true
+
+  # Secret patterns to detect
+  secret_patterns:
+    - "api_key"
+    - "secret"
+    - "password"
+    - "token"
+    - "sk-"
+    - "-----BEGIN"
+
+# Output settings
+output:
+  # Generate JSON report
+  generate_json: true
+
+  # Generate markdown report
+  generate_markdown: true
+
+  # Generate Mermaid diagrams
+  generate_diagrams: true
+
+  # Output directory
+  output_dir: "knowledge/reports"
+
+  # Include source code snippets in report
+  include_code_snippets: true
+
+  # Maximum snippet length (characters)
+  max_snippet_length: 200
+
+# Integration settings
+integration:
+  # Update context ledger
+  update_ledger: true
+
+  # Context ledger path
+  ledger_path: ".agent_core/context_ledger.json"
+
+  # Log analysis activity
+  log_activity: true
+
+  # Activity log path
+  activity_log: "team_logs/agent/activity.log"
+
+# Performance settings
+performance:
+  # Use multiprocessing
+  use_multiprocessing: false
+
+  # Number of workers (0 = auto)
+  num_workers: 0
+
+  # Cache analysis results
+  cache_results: true
+
+  # Cache directory
+  cache_dir: ".agent_core/memory/dcr_cache"
+
+# Reporting thresholds
+thresholds:
+  # Minimum documentation coverage (%)
+  min_doc_coverage: 50.0
+
+  # Maximum allowed high-severity security issues
+  max_high_security_issues: 0
+
+  # Maximum allowed critical security issues
+  max_critical_security_issues: 0
+
+  # Minimum number of unit tests (if test detection is added)
+  min_test_count: 0
+
+# Validation requirements by risk tier
+validation_requirements:
+  high_risk:
+    - "check_docstrings"
+    - "check_secrets"
+    - "check_unsafe_eval"
+    - "check_sql_injection"
+    - "generate_diagrams"
+    - "min_doc_coverage: 80"
+
+  medium_risk:
+    - "check_docstrings"
+    - "check_secrets"
+    - "min_doc_coverage: 60"
+
+  low_risk:
+    - "check_secrets"
+    - "min_doc_coverage: 40"
+
+# Custom analysis rules (future expansion)
+custom_rules:
+  enabled: false
+  rules_file: ""

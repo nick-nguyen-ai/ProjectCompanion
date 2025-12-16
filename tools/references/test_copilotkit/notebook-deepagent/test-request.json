@@ -1,0 +1,19 @@
+{
+  "name": "notebookAgent",
+  "threadId": "test-thread",
+  "messages": [
+    {
+      "id": "msg1",
+      "role": "user",
+      "content": "Hello"
+    }
+  ],
+  "state": {
+    "projectName": "Test Project",
+    "projectDescription": "Testing",
+    "users": [],
+    "tasks": [],
+    "conversation": "",
+    "proposedAllocations": []
+  }
+}
